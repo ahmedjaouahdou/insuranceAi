@@ -187,7 +187,6 @@ Ablauf:
 - Es werden ausschließlich lokale Testdaten verwendet.
 - Die Wissensbasis besteht aus drei Beispieldokumenten.
 - Die Datenbank ist lokal gespeichert.
-- Es erfolgt keine Anbindung an produktive Unternehmenssysteme.
 
 ---
 

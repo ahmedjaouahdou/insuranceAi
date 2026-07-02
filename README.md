@@ -46,31 +46,39 @@ Es handelt sich um einen Proof of Concept und nicht um eine produktive Unternehm
 Das System besteht aus mehreren spezialisierten KI-Agenten.
 
 ```text
-                    Kunde
-                      │
-                      ▼
-              Klassifizierungs-Agent
-              (Frage oder Beschwerde?)
-                      │
-         ┌────────────┴────────────┐
-         │                         │
-         ▼                         ▼
-   Frage erkannt             Beschwerde erkannt
-         │                         │
-         ▼                         ▼
-    RAG-Agent              Complaint-Agent
-         │                         │
-         ▼                         ▼
- Antwort erzeugen        Analyse der Beschwerde
-                                   │
-                                   ▼
-                         Speicherung in SQLite
-                                   │
-                                   ▼
-                           Monitoring-Agent
-                                   │
-                                   ▼
-                     Supervisor-Agent (E-Mail)
+                   Kunde
+                       │
+                       ▼
+             Klassifizierungs-Agent
+            (Frage oder Beschwerde?)
+                       │
+         ┌─────────────┴─────────────┐
+         │                           │
+         ▼                           ▼
+   Frage erkannt               Beschwerde erkannt
+         │                           │
+         ▼                           ▼
+     RAG-Agent                 Complaint-Agent
+         │                           │
+         ▼                           ▼
+  Antwort erzeugen          Analyse der Beschwerde
+                                     │
+                                     ▼
+                           Speicherung in SQLite
+                                     │
+                                     ▼
+                             Monitoring-Agent
+                              (Alarmprüfung)
+                                     │
+                       ┌─────────────┴─────────────┐
+                       │                           │
+                       ▼                           ▼
+                     Alarm                     Kein Alarm
+                 (Eskalation)                 (Normalfall)
+                       │                           │
+                       ▼                           ▼
+                Supervisor-Agent                 Ende
+                    (E-Mail)
 ```
 
 ---
@@ -113,6 +121,7 @@ insuranceAi/
 │   └── templates.py          Antwortvorlagen
 ├── .env                      Umgebungsvariablen (API-Keys, Passwörter)
 ├── README.md                 Projektdokumentation
+├── TechnicalDocumentation.md Technische Entscheidungen
 └── requirements.txt          Python-Abhängigkeiten
 
 
@@ -145,7 +154,7 @@ python -m src.main
 # Mögliche Erweiterungen
 
 - Einsatz einer Vektordatenbank (z. B. ChromaDB oder FAISS)
-- Integration in ein CRM-System
+- Dokumente in einem Sharepoint
 - Dashboard zur Visualisierung der Beschwerden
 - Unterstützung mehrerer Sprachen
 - Anbindung an Microsoft Outlook oder Microsoft Power Automate
