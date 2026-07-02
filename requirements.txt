@@ -1,0 +1,9 @@
+langchain
+langchain-groq
+langchain-openai
+langchain-community
+langchain-text-splitters
+python-dotenv
+rank-bm25
+pydantic
+sqlalchemy
